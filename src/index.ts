@@ -10,6 +10,7 @@ import { Readable } from "node:stream";
 import { z } from "zod";
 import { registerFacebookTools } from "./facebook.js";
 import { registerThreadsTools } from "./threads.js";
+import { registerLinkedInTools } from "./linkedin.js";
 
 const GRAPH_API_VERSION = process.env.META_GRAPH_API_VERSION ?? "v27.0";
 if (!/^v\d+\.\d+$/.test(GRAPH_API_VERSION)) throw new Error("META_GRAPH_API_VERSION must look like v27.0.");
@@ -79,9 +80,10 @@ function errorResult(error: unknown) {
   return { content: [{ type: "text" as const, text: `Instagram API error: ${message}` }], isError: true };
 }
 
-const server = new McpServer({ name: "meta-publisher", version: "0.3.0" });
+const server = new McpServer({ name: "social-publisher", version: "0.4.0" });
 registerFacebookTools(server);
 registerThreadsTools(server);
+registerLinkedInTools(server);
 
 server.registerTool(
   "instagram_account_status",

@@ -9,19 +9,19 @@ const transport = new StdioClientTransport({
   args: [resolve(projectRoot, "dist/index.js")],
   cwd: process.cwd(),
 });
-const client = new Client({ name: "meta-publisher-smoke", version: "1.0.0" });
+const client = new Client({ name: "social-publisher-smoke", version: "1.0.0" });
 
 try {
   await client.connect(transport);
   const { tools } = await client.listTools();
   const names = new Set(tools.map((tool) => tool.name));
-  for (const name of ["instagram_account_status", "instagram_create_local_reel_container", "facebook_page_status", "threads_account_status", "facebook_upload_unpublished_local_photo"]) {
+  for (const name of ["instagram_account_status", "instagram_create_local_reel_container", "facebook_page_status", "threads_account_status", "facebook_upload_unpublished_local_photo", "linkedin_company_status", "linkedin_publish_text", "linkedin_upload_image", "linkedin_upload_video", "linkedin_publish_article"]) {
     if (!names.has(name)) throw new Error(`Missing MCP tool: ${name}`);
   }
   console.log(`MCP registered ${tools.length} tools`);
 
   if (process.argv.includes("--live")) {
-    for (const name of ["instagram_account_status", "facebook_page_status", "threads_account_status"]) {
+    for (const name of ["instagram_account_status", "facebook_page_status", "threads_account_status", "linkedin_company_status"]) {
       const result = await client.callTool({ name, arguments: {} });
       if (result.isError) throw new Error(`${name}: ${result.content?.map((part) => part.text).join(" ")}`);
       console.log(`${name}: connected`);

@@ -1,8 +1,8 @@
 # Social Publisher MCP
 
-An MCP server for publishing to Instagram professional accounts, Facebook Pages, and Threads through official Meta APIs. Created by [Akash Meena](https://github.com/aakashmeena19) for TimesAuto. The server reads `.env` beside `package.json` even when Codex launches it from another folder.
+An MCP server for publishing to Instagram professional accounts, Facebook Pages, Threads, and LinkedIn Company Pages through official APIs. Created by [Akash Meena](https://github.com/aakashmeena19) for TimesAuto. The server reads `.env` beside `package.json` even when Codex launches it from another folder.
 
-LinkedIn is not implemented yet. This server does not schedule posts on its own.
+The server does not schedule posts on its own.
 
 The platform tools are intentionally separate: Instagram images and Threads media need public HTTPS URLs. Instagram Reels can use a public HTTPS video URL or upload a local MP4/MOV directly to Meta. Facebook Page photos and videos can also be uploaded from local files. Facebook personal-profile publishing is not available through the Graph API.
 
@@ -28,11 +28,29 @@ FACEBOOK_PAGE_ACCESS_TOKEN=your-page-access-token
 THREADS_USER_ID=your-threads-user-id
 THREADS_ACCESS_TOKEN=your-separate-threads-token
 THREADS_API_VERSION=v1.0
+LINKEDIN_ORGANIZATION_ID=your-numeric-company-page-organization-id
+LINKEDIN_ACCESS_TOKEN=your-member-oauth-token-with-company-page-access
+LINKEDIN_API_VERSION=202611
 ```
 
 `META_ACCESS_TOKEN` is used by the Instagram tools. `FACEBOOK_PAGE_ACCESS_TOKEN` must identify the Facebook Page itself: a User token copied from Graph API Explorer can read Page information but will fail on Page publishing. To exchange a User token, call `/me/accounts?fields=id,name,access_token`, then store the `access_token` for the matching `FACEBOOK_PAGE_ID`. Keep the User token in `META_ACCESS_TOKEN` if it still works for the linked Instagram account. Threads uses its own token. Never paste tokens in chat or commit `.env`.
 
 Do not use an Instagram username/password. This server does not automate the Instagram website or store login credentials.
+
+## LinkedIn Company Page
+
+LinkedIn support is implemented but cannot be tested against your Page until you add LinkedIn credentials to `.env`. Create a LinkedIn Developer app with the Community Management API product and obtain a **member OAuth access token** with the applicable Company Page permissions. The member must have a Page role that permits the requested operation. Posting requires `w_organization_social`; reading posts requires `r_organization_social`. Some products and actions need LinkedIn approval. Use a currently supported `LINKEDIN_API_VERSION` in `YYYYMM` format. The organization ID is the numeric Company Page ID, not the company name or vanity URL. LinkedIn tokens and Marketing API versions expire independently; update `.env` when either changes. See [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api), [Images API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api), and [Videos API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/videos-api).
+
+LinkedIn tools:
+
+- Read: `linkedin_company_status`, `linkedin_list_posts`, `linkedin_get_post`, `linkedin_get_image`, `linkedin_get_video`.
+- Upload without publishing: `linkedin_upload_image`, `linkedin_upload_video`.
+- Publish: `linkedin_publish_text`, `linkedin_publish_image`, `linkedin_publish_local_image`, `linkedin_publish_video`, `linkedin_publish_local_video`, `linkedin_publish_article`.
+- Manage: `linkedin_update_post_text`, `linkedin_delete_post`, `linkedin_list_comments`, `linkedin_reply_to_post`, `linkedin_edit_comment`, `linkedin_delete_comment`.
+
+Image posts use JPEG/PNG files (up to 10 MB). Videos use MP4 (up to 500 MB); LinkedIn may take time to process them. Article links require an explicit title and description, and an optional image URN from `linkedin_upload_image`. Publishing tools act on the configured Company Page by default and accept an optional `organization_id` override. Confirm the Page, media, and wording before publishing. After an uncertain response, list posts before retrying to prevent duplicates. These tools do not publish to a personal LinkedIn profile.
+
+Comment actions may require LinkedIn's separate organization social feed read/write permissions in addition to post permissions; availability depends on the app's approved access. The server does not automatically create a LinkedIn developer app, perform OAuth consent, refresh tokens, or schedule posts. Add those credentials and approvals before using live LinkedIn tools.
 
 ## Install and run
 
