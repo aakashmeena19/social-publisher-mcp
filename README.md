@@ -1,6 +1,16 @@
 # Social Publisher MCP
 
-An MCP server for publishing to Instagram professional accounts, Facebook Pages, Threads, and LinkedIn Company Pages through official APIs. Created by [Akash Meena](https://github.com/aakashmeena19) for TimesAuto. The server reads `.env` beside `package.json` even when Codex launches it from another folder.
+An open source Model Context Protocol (MCP) server for publishing and managing content on Instagram professional accounts, Facebook Pages, Threads, and LinkedIn Company Pages through official APIs. Created and maintained by [Akash Meena](https://github.com/aakashmeena19) for TimesAuto. The server reads `.env` beside `package.json` even when Codex launches it from another folder.
+
+**Original author:** Akash Meena · **License:** [MIT](LICENSE). You may use, modify, and redistribute this project, including in commercial work, as long as copies or substantial portions retain the copyright and license notice in `LICENSE`.
+
+## What it does
+
+- Publish and manage Instagram photos, Reels, Stories, and carousels on professional accounts.
+- Publish and manage Facebook Page text, photos, videos, and comments.
+- Publish and manage Threads posts and replies.
+- Publish and manage LinkedIn Company Page text, image, video, article, and comment content.
+- Load account IDs and access tokens from local `.env` variables so credentials and accounts can be changed without editing source code.
 
 The server does not schedule posts on its own.
 
@@ -152,7 +162,7 @@ Reply reading requires `threads_read_replies`, moderation requires `threads_mana
 
 `npm run check` validates TypeScript; `npm run build` updates `dist/`; `npm run smoke` checks MCP registration; `npm run smoke -- --live` checks account connections. None of these commands publishes content. The following live paths were verified for the configured TimesAuto accounts on 7 December 2026: Instagram feed photo, Instagram image Story, Facebook Page local photo, and Threads text post. Other write tools require their own permissions and should be tested on a deliberate sample before relying on them for scheduled publishing.
 
-This server does not include a scheduler. To auto-post at a chosen time, run a separate approved scheduler that prepares content, checks credentials and target account, then calls the publish tools once and records the returned media ID. LinkedIn is not configured in this server.
+This server does not include a scheduler. To auto-post at a chosen time, run a separate approved scheduler that prepares content, checks credentials and target account, then calls the publish tools once and records the returned media ID. LinkedIn tools are included, but need your LinkedIn credentials and approved access before live use.
 
 ## Official API references
 
@@ -161,6 +171,11 @@ This server does not include a scheduler. To auto-post at a chosen time, run a s
 - [Facebook Page Feed and scheduling](https://developers.facebook.com/docs/graph-api/reference/page/feed/)
 - [Facebook Page scheduled posts](https://developers.facebook.com/docs/graph-api/reference/page/scheduled_posts/)
 - [Threads API documentation](https://developers.facebook.com/docs/threads/)
+- [LinkedIn Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api)
+
+## Contributing
+
+Issues and pull requests are welcome. Keep the original copyright and MIT license notice in copies or substantial portions of this project. For code changes, document the behavior and run `npm run check`, `npm run build`, and `npm run smoke` before submitting a pull request. Contributors retain credit for their own changes; the original project attribution remains with Akash Meena.
 
 ## License and credit
 

@@ -5,7 +5,14 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "description": "MCP server for Instagram, Facebook Pages, Threads, and LinkedIn Company Pages through official APIs.",
+  "description": "Open source MCP server for publishing and managing Instagram, Facebook Page, Threads, and LinkedIn Company Page content through official APIs.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aakashmeena19/social-publisher-mcp.git"
+  },
+  "homepage": "https://github.com/aakashmeena19/social-publisher-mcp#readme",
+  "bugs": "https://github.com/aakashmeena19/social-publisher-mcp/issues",
+  "keywords": ["mcp", "social-media", "instagram", "facebook-pages", "threads", "linkedin", "publishing"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
